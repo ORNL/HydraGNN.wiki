@@ -2,7 +2,8 @@
 
 0. Get an interactive job from a queue with GPUs, e.g., gpu_p100
 ```
-salloc -A ccsd -p gpu_p100 -N 1 -n1 -c1 -G1 --mem=0G -t 01:00:00 /bin/bash
+srun -A ccsd -p gpu_p100 -N 1 -n1 -c1 -G1 --mem=0G -t 01:00:00 --pty /bin/bash
+```
 
 1. Set up a python virtual environment called [name-env] and save it in directory [subdir/]
 ```
