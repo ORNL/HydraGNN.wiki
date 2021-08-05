@@ -15,6 +15,10 @@ srun -n 4 python run_config_input.py
 ```
 
 ## ORNL SUMMIT
+0. Get an interactive job (V100 GPUs)
+```
+bsub -Is -W 30 -P PROJECT -q batch -nnodes 1 /bin/bash
+```
 1. Load installed python modules and programming environment
 ```
 module use -a /gpfs/alpine/world-shared/csc143/jyc/summit/sw/modulefiles
@@ -26,5 +30,8 @@ ml py-torch-geometric
 ```
 2. Run example
 ```
-bsub -Is -W 30 -P PROJECT -q batch -nnodes 1 jsrun -n1 -a1 -c1 -g1 --smpiargs="off" python run_config_input.py
+# 1 node, 1 GPU
+jsrun -n1 -a1 -c1 -g1 --smpiargs="off" python run_config_input.py
+# 4 node, 24 GPU
+jsrun -n24 -a1 -g1 -c4 -r6 -b rs --smpiargs="-off" python run_config_input.py
 ```
