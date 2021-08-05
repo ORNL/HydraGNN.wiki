@@ -7,7 +7,7 @@ salloc -A ccsd -p gpu_p100 --gpus-per-task=1 -N 2 -n4 -c4 -G4 --mem=0G -t 01:00:
 2. Load installed python modules and programming environment
 ```
 source subdir/name-env/bin/activate
-module load PE-gnu
+module load PE-gnu/3.0
 ```
 3. Run example
 ```
