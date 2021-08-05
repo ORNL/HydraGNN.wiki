@@ -28,3 +28,6 @@ pip3 install -r requirements-cades.txt
 pip install torch-scatter torch-sparse torch-cluster torch-spline-conv torch-geometric -f https://pytorch-geometric.com/whl/torch-1.9.0+cu102.html
 ```
 Installation done! Next time to run the code.
+
+## ORNL SUMMIT
+Installation has been done already (non-trivial for IBM/NVIDIA machine) - skip to run instructions.
