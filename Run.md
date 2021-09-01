@@ -21,12 +21,8 @@ bsub -Is -W 30 -P PROJECT -q batch -nnodes 1 /bin/bash
 ```
 1. Load installed python modules and programming environment
 ```
-module use -a /gpfs/alpine/world-shared/csc143/jyc/summit/sw/modulefiles
-module use -a /gpfs/alpine/csc143/world-shared/jyc/summit/sw/spack/share/spack/modules/linux-rhel7-power9le
-
-ml gcc
-ml anaconda3
-ml py-torch-geometric
+module use -a /gpfs/alpine/world-shared/csc143/jyc/summit/sw/modulefile
+module load envs/py38
 ```
 2. Run example
 ```
