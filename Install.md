@@ -51,7 +51,7 @@ pip3 install -r requirements-cades.txt
 ```
 pip install torch-scatter torch-sparse torch-cluster torch-spline-conv torch-geometric -f https://pytorch-geometric.com/whl/torch-1.9.0+cu102.html
 ```
-Installation done! Next time to run the code.
+Installation done! Next, [time to run the code](https://github.com/allaffa/GCNN/wiki/Run#ornl-cades).
 
 ## ORNL SUMMIT
-Installation has been done already (non-trivial for IBM/NVIDIA machine) - skip to run instructions.
+Installation has been done already (non-trivial for IBM/NVIDIA machine) - [skip to run instructions](https://github.com/allaffa/GCNN/wiki/Run#ornl-summit).
