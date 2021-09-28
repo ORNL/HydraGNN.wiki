@@ -29,5 +29,5 @@ module load envs/py38
 # 1 node, 1 GPU
 jsrun -n1 -a1 -c1 -g1 --smpiargs="off" python run_config_input.py
 # 4 node, 24 GPU
-jsrun -n24 -a1 -g1 -c4 -r6 -b rs --smpiargs="-off" python run_config_input.py
+jsrun -n24 -a1 -g1 -c7 -r6 -b rs --smpiargs="off" python run_config_input.py
 ```
