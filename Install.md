@@ -1,6 +1,6 @@
 ## Detailed PyTorch installation instructions
 
-Simple dependency installation instructions in the [GCNN README](https://github.com/allaffa/GCNN/blob/main/README.md)
+Simple dependency installation instructions in the [README](https://github.com/ORNL/HydraGNN/blob/main/README.md)
 
 For installing a specific PyTorch version on a machine that has only CPU:
 ```
@@ -47,7 +47,7 @@ module load PE-gnu/3.0
 ```
 pip install torch-scatter torch-sparse torch-cluster torch-spline-conv torch-geometric -f https://pytorch-geometric.com/whl/torch-1.9.0+cu102.html
 ```
-Installation done! Next, [time to run the code](https://github.com/allaffa/GCNN/wiki/Run#ornl-cades).
+Installation done! Next, [time to run the code](https://github.com/ORNL/HydraGNN/wiki/Run#ornl-cades).
 
 ## ORNL SUMMIT
-Installation has been done already (non-trivial for IBM/NVIDIA machine) - [skip to run instructions](https://github.com/allaffa/GCNN/wiki/Run#ornl-summit).
+Installation has been done already (non-trivial for IBM/NVIDIA machine) - [skip to run instructions](https://github.com/ORNL/HydraGNN/wiki/Run#ornl-summit).
