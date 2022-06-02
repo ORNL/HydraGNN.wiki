@@ -17,15 +17,28 @@ srun -n 4 python run_config_input.py
 ## ORNL SUMMIT
 0. Get an interactive job (V100 GPUs)
 ```
-bsub -Is -W 30 -P PROJECT -q batch -nnodes 1 /bin/bash
+bsub -W 30 -nnodes 1 -P PROJECT -q debug -Is $SHELL
+
 ```
 1. Load installed python modules and programming environment
 ```
+module purge
+ml DefApps
+ml gcc
+
 module use -a /gpfs/alpine/world-shared/csc143/jyc/summit/sw/modulefiles
-module load envs/py38
+ml envs/py38
+ml boost/1.78.0
+ml rdkit/devel
+ml adios2/devel
+ml papi
 ```
+
 2. Run example
 ```
+export LD_PRELOAD=/sw/summit/gcc/9.1.0-alpha+20190716/lib64/libstdc++.so:/sw/summit/gcc/9.1.0-alpha+20190716/lib64/libgomp.so
+export PYTHONPATH=$PWD:$PYTHONPATH
+
 # 1 node, 1 GPU
 jsrun -n1 -a1 -c1 -g1 --smpiargs="off" python example.py
 # 4 node, 24 GPU
