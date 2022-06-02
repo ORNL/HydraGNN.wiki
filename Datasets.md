@@ -9,7 +9,7 @@
 4. Set the path to the selected dataset within HydraGNN and run
 
 
-## Adios datafile
+## ADIOS datafile
 OGB and CSCE Adios data files are in Summit:
 ```
 /gpfs/alpine/world-shared/csc143/jyc/summit/HydraGNN-OGB/examples/ogb/dataset/ogb_gap.bp
