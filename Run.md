@@ -44,3 +44,14 @@ jsrun -n1 -a1 -c1 -g1 --smpiargs="off" python example.py
 # 4 node, 24 GPU
 jsrun -n24 -a1 -g1 -c7 -r6 -b rs --smpiargs="off" python example.py
 ```
+
+3. (Optional) In case you need to ran IBM's Machine Learning CE with python 3.9, use the following modules:
+```
+module purge
+ml DefApps
+ml gcc
+
+module use -a /gpfs/alpine/world-shared/csc143/jyc/summit/sw/modulefiles
+ml open-ce-olcf-ext/devel
+```
+The following will load Summit's module (`open-ce-olcf`) and HydraGNN specific libraries, such as PyG, Adios2, etc.
