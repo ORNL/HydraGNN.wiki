@@ -54,7 +54,8 @@ Installation has been done already (non-trivial for IBM/NVIDIA machine) - [skip 
 
 
 ## ORNL FRONTIER
-# MODULE SETTING
+1. MODULE SETTING
+```
 module reset
 ml PrgEnv-gnu
 ml rocm/5.4.3
@@ -62,32 +63,33 @@ ml cmake/3.23.2
 ml craype-accel-amd-gfx90a
 ml amd-mixed/5.4.3
 ml cray-mpich/8.1.26
+```
 
-# CREATE CONDA ENVIRONMENT
-# Download Anaconda
+2. CREATE CONDA ENVIRONMENT
+Download Anaconda
 ```
 wget https://repo.anaconda.com/archive/Anaconda3-2023.09-0-Linux-x86_64.sh
 ```
 
-# Create base conda environment
+3. Create base conda environment
 ```
 bash Anaconda3-2023.09-0-Linux-x86_64.sh -p conda_frontier_dir
 source conda_frontier_dir/bin/activate
 ```
-# Max: higher version of python cause issues with linking to MKL libraries
+Max: higher version of python cause issues with linking to MKL libraries
 
-# Create environment for HydraGNN dependencies
+4. Create environment for HydraGNN dependencies
 ```
 conda create -n hydragnn python=3.8 
 source activate hydragnn
 ```
 
-# Uninstall pre-loaded version of MPI
+5. Uninstall pre-loaded version of MPI
 ```
 conda uninstall -y mpi
 ```
 
-# Install package dependencies
+6. Install package dependencies
 ```
 conda install -y ninja
 conda install -y astunparse expecttest hypothesis numpy psutil pyyaml requests setuptools 
@@ -104,9 +106,9 @@ pip install jarvis-tools
 ```
 
  
-# Install PyTorch-Geometric dependencies
+7. Install PyTorch-Geometric dependencies
 
-# Checkout
+Git Checkouts
 ```
  git clone --recursive git@github.com:rusty1s/pytorch_scatter.git \
     && pushd pytorch_scatter \
@@ -130,28 +132,28 @@ pip install jarvis-tools
     && popd ## This includes PyTorch 2.2 support
 ```
 
-# Use the following command to install per each directory
+8. Use the following command to install per each directory
 ```
 pip install . –verbose
 ```
 
-# INSTALL MPI4PY from source
+9. INSTALL MPI4PY from source
 ```
 git clone -b 3.1.5 https://github.com/mpi4py/mpi4py.git 
 CC=cc MPICC=cc pip install . --verbose
 ```
 
-# INSTALL ADIOS
+10. INSTALL ADIOS
 ```
 ADIOS_DIRPATH = ….. 
 ```
 
-# Checkout from GitHub repository
+11. Checkout from GitHub repository
 ```
 git clone -b v2.8.3 git@github.com:ornladios/ADIOS2.git
 ```
  
-# Install with CMAKE
+12. Install with CMAKE
 ```
 mkdir install
 mkdir build && cd build
@@ -173,22 +175,22 @@ cmake -DCMAKE_INSTALL_PREFIX=ADIOS_DIRPATH/install \
   ../ADIOS2
 ```
 
-# install build in exportable path for python
+13. install build in exportable path for python
 ```
 make install
 ```
 
-# Check that ADIOS binary files for pip have been correctly installed
+14. Check that ADIOS binary files for pip have been correctly installed
 ```
 ls ADIOS_DIRPATH/install/lib/python3.8/site-packages/
 ```
 
-# Export path of ADIOS installation (this must be exported every time you submit a job)
+15. Export path of ADIOS installation (this must be exported every time you submit a job)
 ```
 export PYTHONPATH=ADIOS_DIRPATH/install/lib/python3.8/site-packages:$PYTHONPATH
 ```
 
-# Existing limitations that do now allow to use rocm>=5.7.1 
+Existing limitations that do now allow to use rocm>=5.7.1 
 ```
 https://docs.olcf.ornl.gov/systems/crusher_quick_start_guide.html 
 ```
