@@ -195,13 +195,13 @@ Existing limitations that do now allow to use rocm>=5.7.1
 https://docs.olcf.ornl.gov/systems/crusher_quick_start_guide.html 
 ```
 
-# When running a program using GPU-aware MPI is linked to ROCm >= 5.5.0 and cray-mpich < 8.1.26, the following error is thrown:
+When running a program using GPU-aware MPI is linked to ROCm >= 5.5.0 and cray-mpich < 8.1.26, the following error is thrown:
 
 ```
 Assertion failed in file ../src/mpid/common/cray/cray_gpu_ops.c at line 188: mpi_errno == MPI_SUCCESS /opt/cray/pe/lib64/libmpi_cray.so.12(MPL_backtrace_show+0x26) [0x7fffed4079ab] /opt/cray/pe/lib64/libmpi_cray.so.12(+0x1fedbf4) [0x7fffece41bf4] /opt/cray/pe/lib64/libmpi_cray.so.12(+0x2444148) [0x7fffed298148] /opt/cray/pe/lib64/libmpi_cray.so.12(+0x1e9be40) [0x7fffeccefe40] /opt/cray/pe/lib64/libmpi_cray.so.12(+0x1cdb68c) [0x7fffecb2f68c] /opt/cray/pe/lib64/libmpi_cray.so.12(+0x1cd959c) [0x7fffecb2d59c] /opt/cray/pe/lib64/libmpi_cray.so.12(+0x468461) [0x7fffeb2bc461] /opt/cray/pe/lib64/libmpi_cray.so.12(+0x1cdd910) [0x7fffecb31910] /opt/cray/pe/lib64/libmpi_cray.so.12(+0x1e9cb93) [0x7fffeccf0b93] /opt/cray/pe/lib64/libmpi_cray.so.12(+0x291c40) [0x7fffeb0e5c40] /opt/cray/pe/lib64/libmpi_cray.so.12(PMPI_Barrier+0x16f) [0x7fffeb0e617f] /autofs/nccs-svm1_home2/hagertnl/Scratch/vadd_hip_mpi/./hip_vadd() [0x20cbe6] /lib64/libc.so.6(__libc_start_main+0xef) [0x7fffe87e729d] /autofs/nccs-svm1_home2/hagertnl/Scratch/vadd_hip_mpi/./hip_vadd() [0x20c94a] MPICH ERROR [Rank 1] [job id 39817.0] [Wed Jul 12 14:06:11 2023] [borg006] - Abort(1): Internal error
 ```
 
-# Workarounds:
+Workarounds:
 •	Use cray-mpich >= 8.1.26
 •	Use ROCm < 5.5.0
 •	Disable GPU-aware MPI with export MPICH_GPU_SUPPORT_ENABLED=0
@@ -209,7 +209,7 @@ Assertion failed in file ../src/mpid/common/cray/cray_gpu_ops.c at line 188: mpi
 
 ## OLCF-ANDES
 
-# MODULE SETTING
+1. MODULE SETTING
 ```
 module reset
 ml hsi/5.0.2.p5   
@@ -221,31 +221,31 @@ ml git-lfs/2.11.0
 ml python/3.7-anaconda3
 ```
 
-# CREATE CONDA ENVIRONMENT
-# Download Anaconda
+2. CREATE CONDA ENVIRONMENT
+Download Anaconda
 ```
 wget https://repo.anaconda.com/archive/Anaconda3-2023.09-0-Linux-x86_64.sh
 ```
 
-# Create base conda environment
+3. Create base conda environment
 ```
 bash Anaconda3-2023.09-0-Linux-x86_64.sh -p conda_frontier_dir
 source conda_andes_dir/bin/activate
 # Max: higher version of python cause issues with linking to MKL libraries
 ```
 
-# Create environment for HydraGNN dependencies
+4. Create environment for HydraGNN dependencies
 ```
 conda create -n hydragnn python=3.8 
 source activate hydragnn
 ```
 
-# Uninstall pre-loaded version of MPI
+5. Uninstall pre-loaded version of MPI
 ```
 conda uninstall -y mpi
 ```
 
-# Install package dependencies
+6. Install package dependencies
 ```
 conda inbstall nomkl
 conda install -y ninja
@@ -262,7 +262,7 @@ pip install pymatgen # Max: conda-forge was spinning all time
 pip install jarvis-tools
 ```
  
-# Install PyTorch-Geometric dependencies
+7. Install PyTorch-Geometric dependencies
 ```
 pip install torch-scatter 
 pip install torch-sparse
@@ -271,28 +271,28 @@ pip install torch-spline-conv
 pip install torch-geometric
 ```
 
-# Use the following command to install per each directory
+8. Use the following command to install per each directory
 ```
 pip install . –verbose
 ```
 
-# INSTALL MPI4PY from source
+9. INSTALL MPI4PY from source
 ```
 git clone -b 3.1.5 https://github.com/mpi4py/mpi4py.git 
 CC=mpicc CXX=mpicxx FC=mpifort pip install . --verbose
 ```
 
-# INSTALL ADIOS
+10. INSTALL ADIOS
 ```
 ADIOS_DIRPATH = ….. 
 ```
 
-# Checkout from GitHub repository
+11. Checkout from GitHub repository
 ```
 git clone -b v2.8.3 git@github.com:ornladios/ADIOS2.git
 ```
 
-# Install with CMAKE
+12. Install with CMAKE
 ```
 mkdir build && cd build
 CC=mpicc CXX=mpicxx FC=mpifort \
@@ -313,17 +313,17 @@ cmake -DCMAKE_INSTALL_PREFIX=ADIOS_DIRPATH/install \
   ../ADIOS2
 ```
 
-# install build in exportable path for python
+13. install build in exportable path for python
 ```
 make install
 ```
 
-# Check that ADIOS binary files for pip have been correctly installed
+14. Check that ADIOS binary files for pip have been correctly installed
 ```
 ls ADIOS_DIRPATH/install/lib/python3.8/site-packages/
 ```
 
-# Export path of ADIOS installation (this must be exported every time you submit a job)
+15. Export path of ADIOS installation (this must be exported every time you submit a job)
 ```
 export PYTHONPATH=ADIOS_DIRPATH/install/lib/python3.11/site-packages:$PYTHONPATH
 ```
